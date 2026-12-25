@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>цветочкє</title>
+<meta name="claude:search" content="An animation of a dot-art lily bouquet: a butterfly lands on a bud and blue and white lilies open. It plays as a looping video on a black screen.">
+<style>
+  :root{--bg:#000;--fg:#cdd6ff;color-scheme:dark}
+  html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+  body{display:grid;place-items:center}
+  video{width:100%;height:100%;object-fit:contain;background:var(--bg);min-height:0}
+  button{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    font:16px Consolas,Menlo,monospace;color:var(--fg);background:var(--bg);border:1px solid var(--fg);border-radius:6px;padding:10px 20px;cursor:pointer}
+</style>
+<video id="v" muted autoplay loop playsinline aria-label="Букет лилий из точек раскрывается после прилёта бабочки"></video>
+<button id="play" type="button" hidden>Запустить</button>
+<script>
+  const v = document.getElementById('v'), b = document.getElementById('play');
+  const name = innerHeight > innerWidth ? 'tall' : 'wide';
+  v.muted = true;
+  v.poster = name + '.jpg';
+  v.src = name + '.mp4';
+  const start = () => v.play().then(() => b.hidden = true).catch(() => b.hidden = false);
+  b.onclick = start;
+  v.onclick = () => v.paused ? start() : v.pause();
+  start();
+</script>
